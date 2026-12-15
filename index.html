@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexis Achte — portfolio</title>
+<meta name="claude:search" content="One-page creative portfolio with a giant italic name, scroll-revealed project sections for photos, videos and designs, a horizontal scrolling gallery and a contact section. White and orange with heavy black type and hand-drawn star doodles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Figtree:ital,wght@0,500;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F15A38;--ink:#0d0d0d;--bg:#ffffff;--soft:#fbf7f2;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+.big{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-stretch:112%;letter-spacing:-.035em;line-height:.86;text-transform:uppercase;margin:0}
+.it{font-family:Figtree,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.02em}
+.outline{font-family:Figtree,sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill;letter-spacing:-.02em;line-height:1}
+.doodle path,.doodle circle{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.doodle .fill{fill:currentColor;stroke:none}
+.rev{opacity:0;transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
+.rev.in{opacity:1;transform:none}
+.cw{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.15,1)}
+.clip.in .cw{clip-path:inset(0 0 0 0)}
+.cw>*{transform:scale(1.25);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.clip.in .cw>*{transform:scale(1)}
+[hidden]{display:none!important}
+.draw path{stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400);transition:stroke-dashoffset 1.6s ease .2s}
+.draw.in path{stroke-dashoffset:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.cw,.cw>*{opacity:1;transform:none;clip-path:none}.draw path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    <symbol id="star4" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C53 38 62 47 100 50C62 53 53 62 50 100C47 62 38 53 0 50C38 47 47 38 50 0Z"/></symbol>
+    <symbol id="burst" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M50 8 52 92M14 28 86 72M86 26 16 74M30 10 68 90M8 52 92 46M70 12 34 88"/></symbol>
+    <symbol id="spark" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M48 6 54 94M16 40 88 58M80 18 22 80M30 14 70 86"/></symbol>
+    <symbol id="squig" viewBox="0 0 200 40"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M4 22C20 4 30 38 46 20S72 4 88 22s26 16 42-2 26-16 42 2 20 14 24 6"/></symbol>
+    <symbol id="loop" viewBox="0 0 120 120"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M20 90C10 40 60 10 90 30s10 70-30 60-30-60 10-50 40 50 30 70"/></symbol>
+    <symbol id="arrow" viewBox="0 0 60 120"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M30 6C26 40 36 70 30 108M12 88 30 110 48 86"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--pad);color:var(--ink);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .logo{font-family:Archivo;font-weight:900;font-style:italic;font-stretch:115%;font-size:20px;text-decoration:none;letter-spacing:-.03em}
+nav ul{display:flex;gap:clamp(10px,2.4vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;font-weight:800;font-style:italic;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--or);z-index:60}
+@media(max-width:520px){nav .hide-s{display:none}}
+</style>
+<div id="bar"></div>
+<nav>
+  <a class="logo" href="#top">AA</a>
+  <ul>
+    <li><a href="#photos">photos</a></li>
+    <li><a href="#videos">vidéos</a></li>
+    <li><a href="#designs">designs</a></li>
+    <li class="hide-s"><a href="#galerie">gallery</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<style>
+#top{min-height:100svh;display:grid;grid-template-rows:1fr auto;position:relative;overflow:hidden}
+.hero-in{padding:clamp(90px,14vh,150px) var(--pad) 40px;align-self:start;position:relative;z-index:2}
+.hero-in h1{font-size:clamp(64px,17.5vw,290px)}
+.hero-in h1 span{display:block;overflow:hidden;padding:.02em .08em .04em 0;margin-left:-.04em}
+.hero-in h1 span i{display:block;font-style:inherit;transform:translateY(105%);animation:up 1.1s cubic-bezier(.7,0,.15,1) forwards}
+.hero-in h1 span:nth-child(2) i{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.sub{display:flex;align-items:center;gap:clamp(12px,3vw,40px);margin-top:clamp(10px,2vw,22px);flex-wrap:wrap;font-size:clamp(26px,4.6vw,72px);line-height:1}
+.sub hr{flex:0 1 clamp(60px,14vw,240px);border:0;border-top:clamp(2px,.35vw,5px) solid var(--ink);margin:0;transform-origin:0;transform:scaleX(0);animation:grow 1s .7s ease forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.bio{max-width:34ch;margin-top:clamp(22px,4vw,44px);font-size:clamp(17px,1.6vw,22px);font-weight:500}
+.hero-star{position:absolute;right:clamp(14px,6vw,110px);top:clamp(80px,13vh,140px);width:clamp(70px,11vw,190px);animation:spin 18s linear infinite;color:var(--ink)}
+.hero-band{z-index:3;background:var(--or);border-top:4px solid var(--ink);height:clamp(150px,30vh,300px);position:relative;overflow:hidden;display:flex;align-items:center}
+.marq{display:flex;gap:40px;white-space:nowrap;font-size:clamp(48px,9vw,140px);animation:mq 26s linear infinite;padding-left:40px}
+.marq{width:max-content}.marq span{flex:none;display:inline-flex;align-items:center;gap:40px}
+.marq svg{flex:none;width:.6em;height:.6em;color:var(--ink);filter:url(#rough)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.scroll-cue{position:absolute;left:50%;bottom:calc(clamp(150px,30vh,300px) + 14px);width:26px;color:var(--ink);transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+</style>
+<header id="top">
+  <div class="hero-in" id="heroIn">
+    <h1 class="big"><span><i>Alexis</i></span><span><i>Achte</i></span></h1>
+    <div class="sub it rev"><span>portfolio</span><hr><span>all about image &amp; vision</span></div>
+    <p class="bio rev">I'm a freelance videographer and content creator with a background in digital marketing and event culture.</p>
+  </div>
+  <svg class="hero-star" aria-hidden="true"><use href="#star4"/></svg>
+  <svg class="scroll-cue doodle" viewBox="0 0 60 120" aria-hidden="true"><use href="#arrow"/></svg>
+  <div class="hero-band" aria-hidden="true">
+    <div class="marq outline" id="marq"></div>
+  </div>
+</header>
+
+<!-- INTRO WORK -->
+<style>
+.intro{padding:clamp(70px,12vw,170px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;position:relative}
+.intro h2{font-size:clamp(50px,11vw,180px)}
+.intro p{font-size:clamp(20px,2.6vw,38px);max-width:22ch;margin:22px 0 0;line-height:1.15}
+.intro .doodle{width:clamp(90px,14vw,200px);color:var(--or)}
+@media(max-width:700px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="intro">
+  <div>
+    <h2 class="big rev">Portfolio*</h2>
+    <p class="it rev">Video, photo, graphic design… Made with love &amp; passion for image.</p>
+  </div>
+  <svg class="doodle draw" viewBox="0 0 120 120" aria-hidden="true" style="--l:420"><use href="#loop"/></svg>
+</section>
+
+<!-- PROJECTS -->
+<style>
+.proj{position:relative}
+.proj-head{background:var(--or);padding:clamp(40px,7vw,100px) var(--pad);position:relative;overflow:hidden;border-block:4px solid var(--ink)}
+.proj-head h2{font-size:clamp(76px,17vw,280px);margin:0;position:relative;display:inline-block}
+.proj-head h2::after{content:"";position:absolute;left:.08em;right:0;bottom:-.02em;height:.07em;background:#fff;transform-origin:0;transform:scaleX(0);transition:transform 1s .4s cubic-bezier(.7,0,.15,1)}
+.proj-head.in h2::after{transform:scaleX(1)}
+.proj-head .sym{position:absolute;color:var(--ink);filter:url(#rough)}
+.proj-head .s1{width:clamp(60px,10vw,150px);right:12%;top:14%;animation:twinkle 5s ease-in-out infinite}
+.proj-head .s2{width:clamp(40px,6vw,90px);right:24%;bottom:14%;animation:twinkle 4s ease-in-out infinite reverse}
+.proj-head .s3{width:clamp(56px,8vw,120px);right:4%;bottom:10%;filter:none;animation:spin 14s linear infinite}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.grid{display:grid;gap:clamp(10px,1.6vw,22px);padding:clamp(14px,2vw,26px) var(--pad) clamp(60px,9vw,130px)}
+.grid figure{margin:0;overflow:hidden;border-radius:6px;background:var(--soft);position:relative}
+.g-photos,.g-designs{display:flex;flex-wrap:wrap}
+.g-photos figure{flex:var(--r) 1 calc(var(--r) * clamp(170px,30vw,460px))}
+.g-videos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-videos figure{aspect-ratio:9/16;background:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.g-videos figure:nth-child(even){transform:translateY(clamp(20px,6vw,90px))}
+.g-videos{padding-bottom:clamp(120px,14vw,220px)}
+.snd{position:absolute;right:10px;bottom:10px;z-index:4;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.snd:hover{transform:scale(1.08)}.snd svg{width:22px;height:22px}
+.snd .w{display:none}.snd[aria-pressed=true]{background:var(--or)}.snd[aria-pressed=true] .w{display:block}.snd[aria-pressed=true] .x{display:none}
+.g-designs figure{flex:var(--r) 1 calc(var(--r) * clamp(150px,24vw,340px));background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.zoom{cursor:zoom-in}
+@media(max-width:900px){.g-videos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.g-photos figure,.g-designs figure{flex:1 1 calc(50% - 10px);aspect-ratio:auto!important;height:auto}.g-photos figure .cw,.g-designs figure .cw{position:relative}.g-photos figure.land,.g-designs figure.land{flex-basis:100%}.g-photos img,.g-designs img{height:auto}}
+.ph-fall{position:absolute;inset:0;display:grid;place-items:center;background:var(--or);color:var(--ink)}
+.ph-fall svg{width:28%;max-width:120px;filter:url(#rough)}
+.pin{position:absolute;z-index:3;width:clamp(40px,6vw,80px);color:var(--or);pointer-events:none}
+</style>
+<main id="projects"></main>
+
+<!-- EXPERIENCES (about) -->
+<style>
+.exp{padding:clamp(70px,11vw,160px) var(--pad);position:relative;overflow:hidden}
+.exp h2{font-size:clamp(46px,9vw,150px);margin-bottom:clamp(30px,5vw,70px)}
+.exp ol{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.exp li{display:flex;align-items:center;gap:20px;border-bottom:4px solid var(--ink);padding:clamp(14px,2vw,26px) 0;font-size:clamp(28px,5.4vw,84px);line-height:1;position:relative;overflow:hidden;transition:color .4s}
+.exp li::before{content:"";position:absolute;inset:0;background:var(--or);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.15,1);z-index:-1}
+.exp li:hover::before{transform:none}
+.exp li svg{flex:none;width:.7em;height:.7em;transition:transform .6s}
+.exp li:hover svg{transform:rotate(180deg)}
+.exp li span{position:relative}
+.exp .squig{position:absolute;right:var(--pad);top:clamp(70px,11vw,160px);width:clamp(120px,18vw,280px);color:var(--or)}
+</style>
+<section class="exp">
+  <h2 class="big rev">Building with Passion</h2>
+  <svg class="squig doodle draw" viewBox="0 0 200 40" aria-hidden="true" style="--l:260"><use href="#squig"/></svg>
+  <ol id="expList"></ol>
+</section>
+
+<!-- HORIZONTAL GALLERY -->
+<style>
+#galerie{position:relative;background:var(--soft);border-top:4px solid var(--ink)}
+.hz-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz-title{padding:0 var(--pad);display:flex;align-items:center;gap:18px;font-size:clamp(40px,7vw,110px);margin-bottom:clamp(16px,3vh,34px)}
+.hz-title svg{width:.8em;height:.8em;color:var(--or);animation:spin 10s linear infinite}
+.track{display:flex;gap:clamp(12px,2vw,28px);padding:0 var(--pad);will-change:transform;align-items:center}
+.track figure{flex:none;margin:0;height:clamp(260px,58vh,620px);border-radius:6px;overflow:hidden;position:relative;background:#eee;transition:transform .5s}
+.track figure:hover{transform:rotate(-1.5deg) scale(1.02)}
+.track figure.w{aspect-ratio:3/2}.track figure.t{aspect-ratio:2/3}.track figure.s{aspect-ratio:1}.track figure.v{aspect-ratio:3/4}
+.track .card-sym{flex:none;width:clamp(90px,12vw,170px);color:var(--ink);filter:url(#rough)}
+.hz-count{padding:clamp(12px,2vh,22px) var(--pad) 0;font-weight:800;font-style:italic;display:flex;gap:14px;align-items:center}
+.hz-count i{flex:1;height:4px;background:#ddd;position:relative;max-width:420px}
+.hz-count b{position:absolute;inset:0;background:var(--ink);transform-origin:0;transform:scaleX(0)}
+.hz-btn{font:800 italic 15px Figtree;border:3px solid var(--ink);background:#fff;border-radius:99px;min-width:44px;height:44px;cursor:pointer}
+.hz-btn:hover{background:var(--or)}
+.hz-btn:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#galerie{height:auto!important}.hz-sticky{position:static;height:auto;padding:60px 0}.track{overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}.track figure{scroll-snap-align:start}}
+</style>
+<section id="galerie">
+  <div class="hz-sticky">
+    <h2 class="big hz-title"><svg aria-hidden="true"><use href="#star4"/></svg>Gallery</h2>
+    <div class="track" id="track"></div>
+    <div class="hz-count"><button class="hz-btn" id="prev" aria-label="Previous">←</button><i><b id="hzBar"></b></i><button class="hz-btn" id="next" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<style>
+#lb{position:fixed;inset:0;z-index:80;background:rgba(13,13,13,.92);display:grid;place-items:center;padding:clamp(12px,4vw,48px);opacity:0;pointer-events:none;transition:opacity .35s}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+#lb.on img{transform:none}
+#lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--or);color:var(--ink);font:900 22px Figtree;cursor:pointer}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image"><img alt=""><button aria-label="Fermer">✕</button></div>
+
+<!-- CONTACT -->
+<style>
+#contact{background:var(--or);border-top:4px solid var(--ink);padding:clamp(80px,12vw,170px) var(--pad) 30px;position:relative;overflow:hidden}
+#contact .small{font-size:clamp(22px,3vw,40px)}
+#contact h2{font-size:clamp(60px,14vw,230px);margin:10px 0 clamp(30px,5vw,60px)}
+.mail{display:inline-block;font-family:Archivo;font-weight:900;font-style:italic;font-stretch:105%;font-size:clamp(24px,5.4vw,88px);letter-spacing:-.03em;text-decoration:none;background:#fff;border:4px solid var(--ink);border-radius:99px;padding:.18em .55em;line-height:1.1;transition:transform .3s,background .3s;word-break:break-all}
+.mail:hover{transform:rotate(-2deg) scale(1.03);background:var(--ink);color:#fff}
+.cinfo{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px;font-weight:800;font-style:italic;font-size:clamp(18px,2vw,26px)}
+#contact .doodle{position:absolute;color:var(--ink);filter:url(#rough)}
+#contact .c1{width:clamp(80px,12vw,170px);right:8%;top:12%;animation:twinkle 6s ease-in-out infinite}
+#contact .c2{width:clamp(50px,7vw,100px);right:22%;top:32%;animation:twinkle 4s ease-in-out infinite reverse}
+#contact .c3{width:clamp(70px,10vw,150px);right:6%;bottom:22%;filter:none;animation:spin 16s linear infinite}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(70px,10vw,140px);border-top:4px solid var(--ink);padding-top:18px;font-weight:800;font-style:italic}
+footer a{text-decoration:none}
+</style>
+<section id="contact">
+  <p class="small it rev">Contact Me*</p>
+  <h2 class="big rev">Let's Connect</h2>
+  <a class="mail rev" href="mailto:alexis.achte@gmail.com">alexis.achte@gmail.com</a>
+  <div class="cinfo rev"><span>Lille</span><span>Stay connected®</span></div>
+  <svg class="doodle c1" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg>
+  <svg class="doodle c2" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+  <svg class="c3" aria-hidden="true"><use href="#star4"/></svg>
+  <span class="dot" style="right:30%;top:16%"></span><span class="dot" style="right:14%;top:52%"></span><span class="dot" style="right:34%;bottom:30%"></span>
+  <footer><span>©2026 Alexis Achte</span><a href="#top">↑</a></footer>
+</section>
+
+<script>
+{
+const vid=n=>({t:'vid',src:'images/videos/'+n+'.mp4',poster:'images/videos/'+n+'.jpg'});
+const videos=['pro1','pro2','pro3','perso1','perso3','off1','off2','off3'].map(vid);
+const loc=(n,w,h)=>({t:'img',src:'images/designs/'+n+'.webp',alt:'',w,h,local:1});
+const designs=[loc('pro1',1800,1013),loc('pro2',1800,1013),loc('pro3',1080,1080),loc('pro4',1273,1800),loc('pro5-carrousel',1800,1125),
+  loc('perso1',1800,900),loc('perso2',2400,800),loc('perso3',1800,1013),loc('perso4',1080,1350),
+  loc('off2023',1179,776),loc('off2024',1179,784),loc('cover-ypa',1080,1080)];
+const ph=n=>({t:'img',src:'images/photos/'+n+'.webp',alt:'',w:PD[n][0],h:PD[n][1],local:1});
+const PD={1:[1333,2000],2:[1615,1080],3:[1333,2000],4:[1500,2000],5:[1080,1616],6:[1333,2000],7:[1080,1616],8:[1080,1616],9:[1080,1616],10:[2000,1333],11:[1500,2000],12:[1334,2000],13:[1333,2000],14:[1333,2000]};
+const photos=Array.from({length:14},(_,k)=>ph(k+1));
+const D=Object.fromEntries(designs.map(d=>[d.src.split('/').pop().split('.')[0],d]));
+const extra=['pro5-carrousel','perso4','cover-ypa','off2024','pro3','perso1'];
+const visuals=[];photos.forEach((p,k)=>{visuals.push(p);if(k%2===1&&extra[k>>1])visuals.push(D[extra[k>>1]])});
+const syms=['star4','burst','spark'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fall=i=>`<div class="ph-fall" hidden><svg class="doodle" viewBox="0 0 100 100"><use href="#${syms[i%3]}"/></svg></div>`;
+const media=(m,i)=>m.t==='vid'
+  ?`<video src="${m.src}" poster="${m.poster}" muted loop playsinline preload="none"></video><button class="snd" aria-label="Activer le son" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`
+  :`<img src="${m.src}" alt="${esc(m.alt)}" ${m.w?`width="${m.w}" height="${m.h}"`:''} loading="lazy" decoding="async" onerror="this.nextElementSibling.hidden=false">${fall(i)}`;
+
+/* marquee */
+const word='<span>photos<svg viewBox="0 0 100 100" class="doodle"><use href="#burst"/></svg>vidéos<svg viewBox="0 0 100 100" class="doodle"><use href="#spark"/></svg>designs<svg viewBox="0 0 100 100"><use href="#star4"/></svg></span>';
+document.getElementById('marq').innerHTML=word.repeat(4);
+
+/* projects */
+const projects=[['photos','photos','g-photos',photos],['videos','vidéos','g-videos',videos],['designs','designs','g-designs',designs]];
+document.getElementById('projects').innerHTML=projects.map(([id,name,cls,list],k)=>`
+<section class="proj" id="${id}">
+  <div class="proj-head rev-head">
+    <h2 class="outline">${name}</h2>
+    <svg class="sym s1 doodle" viewBox="0 0 100 100" aria-hidden="true"><use href="#${k%2?'spark':'burst'}"/></svg>
+    <svg class="sym s2 doodle" viewBox="0 0 100 100" aria-hidden="true"><use href="#${k%2?'burst':'spark'}"/></svg>
+    <svg class="sym s3" aria-hidden="true"><use href="#star4"/></svg>
+    <span class="dot" style="right:34%;top:20%"></span><span class="dot" style="right:8%;top:40%"></span><span class="dot" style="right:40%;bottom:24%"></span>
+  </div>
+  <div class="grid ${cls}">${list.map((m,i)=>`<figure class="clip${m.local?' zoom':''}${m.w&&m.w/m.h>1.2?' land':''}"${m.w?` style="--r:${(m.w/m.h).toFixed(3)};aspect-ratio:${m.w}/${m.h}"`:''}><div class="cw">${media(m,i)}</div></figure>`).join('')}</div>
+</section>`).join('');
+
+/* experiences */
+const exps=['OpenField Festival','Lille Techno Culture','Bistrot St So / Gare Saint-Sauveur','La Condition Publique'];
+document.getElementById('expList').innerHTML=exps.map((e,i)=>`<li class="it rev"><svg viewBox="0 0 100 100" ${i%2?'class="doodle"':''}><use href="#${i%2?'burst':'star4'}"/></svg><span>${esc(e)}</span></li>`).join('');
+
+/* gallery */
+const track=document.getElementById('track');
+track.innerHTML=visuals.map((m,i)=>`<figure style="aspect-ratio:${m.w}/${m.h}">${media(m,i)}</figure>${i%4===3?`<svg class="card-sym doodle" viewBox="0 0 100 100" aria-hidden="true"><use href="#${syms[(i/4|0)%3]}"/></svg>`:''}`).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rev,.clip,.draw,.proj-head').forEach(el=>io.observe(el));
+
+/* videos play only when visible */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>vio.observe(v));
+
+/* scroll-driven: progress bar, hero parallax, horizontal gallery */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gal=document.getElementById('galerie'),bar=document.getElementById('bar'),hz=document.getElementById('hzBar'),hero=document.getElementById('heroIn');
+let span=0;
+const size=()=>{if(reduce)return;span=Math.max(0,track.scrollWidth-innerWidth);gal.style.height=(innerHeight+span)+'px';tick()};
+const tick=()=>{
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${max>0?y/max:0})`;
+  if(reduce)return;
+  if(y<innerHeight)hero.style.transform=`translateY(${y*.25}px)`;
+  const r=gal.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(span||1)));
+  track.style.transform=`translateX(${-p*span}px)`;hz.style.transform=`scaleX(${p})`;
+};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',size);addEventListener('load',size);
+const ro=new ResizeObserver(size);ro.observe(track);
+const step=d=>{if(reduce){track.scrollBy({left:d*innerWidth*.6,behavior:'smooth'});return}const top=gal.offsetTop+Math.min(span,Math.max(0,(scrollY-gal.offsetTop)+d*innerWidth*.6));scrollTo({top,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{const r=gal.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}}});
+size();
+/* sound toggle: one video with sound at a time */
+document.addEventListener('click',e=>{const b=e.target.closest('.snd');if(!b)return;const v=b.parentElement.querySelector('video');const on=v.muted;
+  document.querySelectorAll('#videos video').forEach(o=>{o.muted=true;o.parentElement.querySelector('.snd').setAttribute('aria-pressed','false')});
+  if(on){v.muted=false;const p=v.play();p&&p.catch(()=>{});b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Couper le son')}else b.setAttribute('aria-label','Activer le son')});
+/* lightbox for local visuals */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.track figure').forEach(f=>{if(f.querySelector('img[src^="images/"]'))f.classList.add('zoom')});
+document.addEventListener('click',e=>{const f=e.target.closest('.zoom');if(f){const im=f.querySelector('img');if(!im)return;lbi.src=im.src;lb.classList.add('on');lb.querySelector('button').focus()}else if(e.target===lb||e.target.closest('#lb button'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+}
+</script>
+</body>
+</html>
