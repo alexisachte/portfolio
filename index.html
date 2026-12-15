@@ -239,13 +239,13 @@ footer a{text-decoration:none}
 
 <script>
 {
-const vid=n=>({t:'vid',src:'images/videos/'+n+'.mp4',poster:'images/videos/'+n+'.jpg'});
+const vid=n=>({t:'vid',src:''+n+'.mp4',poster:''+n+'.jpg'});
 const videos=['pro1','pro2','pro3','perso1','perso3','off1','off2','off3'].map(vid);
-const loc=(n,w,h)=>({t:'img',src:'images/designs/'+n+'.webp',alt:'',w,h,local:1});
+const loc=(n,w,h)=>({t:'img',src:''+n+'.webp',alt:'',w,h,local:1});
 const designs=[loc('pro1',1800,1013),loc('pro2',1800,1013),loc('pro3',1080,1080),loc('pro4',1273,1800),loc('pro5-carrousel',1800,1125),
   loc('perso1',1800,900),loc('perso2',2400,800),loc('perso3',1800,1013),loc('perso4',1080,1350),
   loc('off2023',1179,776),loc('off2024',1179,784),loc('cover-ypa',1080,1080)];
-const ph=n=>({t:'img',src:'images/photos/'+n+'.webp',alt:'',w:PD[n][0],h:PD[n][1],local:1});
+const ph=n=>({t:'img',src:''+n+'.webp',alt:'',w:PD[n][0],h:PD[n][1],local:1});
 const PD={1:[1333,2000],2:[1615,1080],3:[1333,2000],4:[1500,2000],5:[1080,1616],6:[1333,2000],7:[1080,1616],8:[1080,1616],9:[1080,1616],10:[2000,1333],11:[1500,2000],12:[1334,2000],13:[1333,2000],14:[1333,2000]};
 const photos=Array.from({length:14},(_,k)=>ph(k+1));
 const D=Object.fromEntries(designs.map(d=>[d.src.split('/').pop().split('.')[0],d]));
@@ -318,7 +318,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.snd');if(!b)ret
   if(on){v.muted=false;const p=v.play();p&&p.catch(()=>{});b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Couper le son')}else b.setAttribute('aria-label','Activer le son')});
 /* lightbox for local visuals */
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.querySelectorAll('.track figure').forEach(f=>{if(f.querySelector('img[src^="images/"]'))f.classList.add('zoom')});
+document.querySelectorAll('.track figure').forEach(f=>{if(f.querySelector('img[src$=".webp"]'))f.classList.add('zoom')});
 document.addEventListener('click',e=>{const f=e.target.closest('.zoom');if(f){const im=f.querySelector('img');if(!im)return;lbi.src=im.src;lb.classList.add('on');lb.querySelector('button').focus()}else if(e.target===lb||e.target.closest('#lb button'))lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 }
